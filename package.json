@@ -1,0 +1,35 @@
+{
+  "name": "atlas-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Atlas — Forge's autonomous engineering agent",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/tui",
+    "packages/cli"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean",
+    "atlas": "node packages/cli/dist/index.js",
+    "app": "node packages/app/server.js"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.4.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "npm@10.0.0"
+}

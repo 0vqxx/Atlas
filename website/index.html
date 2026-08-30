@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas — Forge's Autonomous Engineering Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0F111A;
+      --bg-surface: #161926;
+      --bg-surface-elevated: #1F2335;
+      --border: #2B3047;
+      --border-accent: #C4A35A;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: #C4A35A;
+      --accent-glow: rgba(196, 163, 90, 0.15);
+      --success: #4ADE80;
+      --warning: #FBBF24;
+      --error: #F87171;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Navbar */
+    header {
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 26, 0.85);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .logo-symbol {
+      width: 36px;
+      height: 36px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(196, 163, 90, 0.3);
+      font-family: var(--font-mono);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #0F111A;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #D4B670;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #282D44;
+      color: var(--text-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 6rem 0 4rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 4rem;
+    }
+
+    /* Terminal Window */
+    .terminal-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #0D0F17;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(196, 163, 90, 0.05);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .terminal-header {
+      background: #141724;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #FF5F56; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green { background: #27C93F; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .t-prompt { color: var(--accent); font-weight: bold; }
+    .t-cmd { color: var(--text-primary); }
+    .t-tool { color: var(--accent); }
+    .t-success { color: var(--success); }
+    .t-error { color: var(--error); }
+    .t-dim { color: var(--text-muted); }
+    .t-badge { background: #1F2335; padding: 2px 6px; border-radius: 4px; color: var(--text-secondary); }
+
+    /* Core Loop Section */
+    .section-title {
+      text-align: center;
+      margin: 6rem 0 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .section-title p {
+      color: var(--text-secondary);
+      font-size: 18px;
+    }
+
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .loop-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s ease;
+    }
+
+    .loop-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .loop-step {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .loop-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .loop-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Ecosystem Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 6rem;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .feature-icon {
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0;
+      margin-top: 6rem;
+      background: var(--bg-surface);
+      text-align: center;
+    }
+
+    .footer-brand {
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-text {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 38px; }
+      .loop-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand">
+          <div class="logo-symbol">▲</div>
+          <span class="brand-name">ATLAS</span>
+          <span class="brand-tag">BY FORGE</span>
+        </a>
+        <div class="nav-links">
+          <a href="#loop">Autonomous Loop</a>
+          <a href="#features">Capabilities</a>
+          <a href="#ecosystem">Ecosystem</a>
+          <a href="https://github.com/forge/atlas" class="btn btn-secondary">GitHub</a>
+          <a href="#quickstart" class="btn">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">▲ INTRODUCING ATLAS 1.0</div>
+        <h1>Your Autonomous <span>Engineering</span> Agent</h1>
+        <p>Atlas maps complex systems, plans multi-step tasks, edits code, executes tests, and iterates until the work is verified. Built for real engineering workflows.</p>
+        
+        <div class="hero-cta">
+          <a href="#quickstart" class="btn">Install via npm</a>
+          <a href="#demo" class="btn btn-secondary">View CLI Walkthrough</a>
+        </div>
+
+        <div class="terminal-container" id="demo">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <div class="dot dot-red"></div>
+              <div class="dot dot-yellow"></div>
+              <div class="dot dot-green"></div>
+            </div>
+            <div class="terminal-title">atlas — zsh — 98x34</div>
+            <div class="t-badge">Claude Sonnet 4</div>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-dim">$</span> atlas</div>
+            <div class="t-dim">Atlas • Autonomous engineering agent</div>
+            <br>
+            <div><span class="t-prompt">›</span> <span class="t-cmd">Fix the expired session token bug in auth middleware and verify with tests.</span></div>
+            <br>
+            <div>I'll inspect the authentication middleware and test suite first.</div>
+            <br>
+            <div><span class="t-tool">▸ Reading src/auth/middleware.ts</span> <span class="t-dim">[156 lines]</span></div>
+            <div><span class="t-tool">▸ Reading src/auth/__tests__/session.test.ts</span> <span class="t-dim">[84 lines]</span></div>
+            <br>
+            <div>Found the root cause. The session token refresher is verifying the signature before validating the revocation blacklist in Redis. I'll patch the verification sequence and run the auth tests.</div>
+            <br>
+            <div><span class="t-tool">▸ Editing src/auth/middleware.ts</span> <span class="t-success">+14 -3 lines</span></div>
+            <div><span class="t-tool">▸ Running npm test -- --grep auth</span></div>
+            <div><span class="t-dim">  ✓ Token expiration handling</span></div>
+            <div><span class="t-dim">  ✓ Session refresh with blacklisted token (rejected 401)</span></div>
+            <div><span class="t-dim">  ✓ Multi-tenant session isolation</span></div>
+            <div><span class="t-success">  ✓ 14 passing (320ms) • 0 failing</span></div>
+            <br>
+            <div><span class="t-success">✓</span> Done. Authentication order-of-operations patched and verified against test suite.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="loop">
+      <div class="section-title">
+        <h2>The Autonomous Engineering Loop</h2>
+        <p>Atlas never stops simply because it generated code. It verifies every step.</p>
+      </div>
+
+      <div class="loop-grid">
+        <div class="loop-card">
+          <div class="loop-step">PHASE 01</div>
+          <h3>Understand & Inspect</h3>
+          <p>Scans the codebase, analyzes directory structure, checks Git state, and inspects dependencies.</p>
+        </div>
+        <div class="loop-card">
+          <div class="loop-step">PHASE 02</div>
+          <h3>Plan & Decompose</h3>
+          <p>Breaks complex tasks into ordered execution steps with explicit verification criteria.</p>
+        </div>
+        <div class="loop-card">
+          <div class="loop-step">PHASE 03</div>
+          <h3>Execute & Observe</h3>
+          <p>Patches files with surgical search-and-replace, streams terminal output, and captures exit codes.</p>
+        </div>
+        <div class="loop-card">
+          <div class="loop-step">PHASE 04</div>
+          <h3>Test, Fix & Verify</h3>
+          <p>Runs test suites, diagnoses failures automatically, dynamically replans, and proves the solution.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="features">
+      <div class="section-title">
+        <h2>Built For Serious Software Engineering</h2>
+        <p>Everything you need in an autonomous agent, without the AI fluff.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Model-Agnostic Router</h3>
+          <p>Integrated with Forge's model routing. Seamlessly switch between Claude, GPT-4o, Gemini, DeepSeek, and custom fine-tunes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>First-Class Skills</h3>
+          <p>Install and share capabilities via <code>.atlas/skills/</code>. Progressive disclosure ensures skills only consume context when requested.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <h3>Native MCP Client</h3>
+          <p>Full support for Model Context Protocol. Connect local and remote servers for GitHub, databases, browsers, and custom tools.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Curated Long-Term Memory</h3>
+          <p>Remembers architecture decisions, project conventions, and user preferences across sessions without uncontrolled context pollution.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Three-Tier Permissions</h3>
+          <p>Choose between Ask, Auto, and Full Autonomy. Safeguards protect against destructive Git commands, sudo, and runaway scripts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h3>Deep Git Integration</h3>
+          <p>Track status, examine diffs, manage branches, and create clean commits with meaningful summaries automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="quickstart">
+      <div class="section-title">
+        <h2>Get Started in Seconds</h2>
+        <p>Run Atlas directly from your terminal.</p>
+      </div>
+
+      <div class="terminal-container" style="max-width: 650px;">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <div class="terminal-title">quickstart</div>
+          <div></div>
+        </div>
+        <div class="terminal-body">
+          <div class="t-dim"># Install globally</div>
+          <div><span class="t-prompt">$</span> npm install -g @forge/atlas</div>
+          <br>
+          <div class="t-dim"># Run in any repo</div>
+          <div><span class="t-prompt">$</span> atlas</div>
+          <br>
+          <div class="t-dim"># Or execute one-shot autonomous tasks</div>
+          <div><span class="t-prompt">$</span> atlas "upgrade package dependencies and fix breaking changes"</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo-symbol">▲</div>
+        <span class="brand-name">ATLAS</span>
+      </div>
+      <p class="footer-text">Atlas is part of the Forge ecosystem. Forge builds. Atlas carries the work.</p>
+      <p class="footer-text" style="margin-top: 8px;">MIT Licensed • Copyright © 2024 Forge</p>
+    </div>
+  </footer>
+
+</body>
+</html>
