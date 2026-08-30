@@ -3,14 +3,6 @@ import { ToolRegistry } from '../tools/registry.js';
 import type { ModelProvider, ChatOptions, ToolSchema } from '../providers/types.js';
 import { buildSystemPrompt } from './system-prompt.js';
 
-/**
- * AtlasAgent — the core autonomous engineering loop.
- *
- * State machine:
- *   IDLE → UNDERSTANDING → EXECUTING → OBSERVING → VERIFYING → COMPLETE
- *                                ↑                      ↓
- *                                └──── REPLANNING ──────┘
- */
 export class AtlasAgent {
   private config: AtlasConfig;
   private provider: ModelProvider;
@@ -35,9 +27,7 @@ export class AtlasAgent {
     this.permissionManager = permissionManager ?? null;
   }
 
-  /**
-   * Initialize the system prompt with context about the environment.
-   */
+  
   private async initializeSystemPrompt(): Promise<void> {
     const memoryBlock = this.memoryStore ? await this.memoryStore.getSystemPromptBlock() : '';
 

@@ -29,7 +29,6 @@ export class PermissionManager {
       return { allowed: true, reason: 'Auto-approved by full mode' };
     }
 
-    // auto mode
     if (isDangerous.any) {
       if (!this.askCallback) return { allowed: false, reason: isDangerous.reason };
       const allowed = await this.askCallback(tool, args);

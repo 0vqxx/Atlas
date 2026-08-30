@@ -10,7 +10,7 @@ export class ContextManager {
       return messages;
     }
     
-    // Keep system prompt, summarize middle, keep latest
+
     const systemPrompts = messages.filter(m => m.role === 'system');
     const recent = messages.slice(-5); // Keep last 5 messages
     const middle = messages.slice(systemPrompts.length, -5);

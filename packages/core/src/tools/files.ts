@@ -26,7 +26,6 @@ export const readFileTool: ToolDefinition = {
       const end = Math.min(lines.length, (args.endLine as number) || lines.length);
       const selectedLines = lines.slice(start - 1, end);
 
-      // Add line numbers for context
       const numbered = selectedLines.map((line, i) => `${start + i}: ${line}`).join('\n');
       const header = `File: ${filePath} (${lines.length} lines total, showing ${start}-${end})`;
 

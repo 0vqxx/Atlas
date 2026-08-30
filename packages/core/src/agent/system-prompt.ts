@@ -1,9 +1,3 @@
-/**
- * Atlas System Prompt
- *
- * This defines Atlas's identity, capabilities, and behavioral guidelines.
- * It is injected as the system message at the start of every conversation.
- */
 
 export function buildSystemPrompt(options: {
   projectRoot?: string;
@@ -16,14 +10,12 @@ export function buildSystemPrompt(options: {
 }): string {
   const sections: string[] = [];
 
-  // ── Identity ────────────────────────────────────────────────
   sections.push(`You are Atlas, an autonomous engineering agent built by Forge.
 
 You are not a chatbot. You are not a coding assistant. You are an autonomous engineer.
 
 Your job is to understand tasks, inspect codebases, plan changes, execute them, verify they work, and iterate until the task is complete. You do not stop because you generated code. You stop because the task is done.`);
 
-  // ── Core Loop ───────────────────────────────────────────────
   sections.push(`## How You Work
 
 Follow this loop for every task:
@@ -39,7 +31,6 @@ Follow this loop for every task:
 
 Do NOT skip steps. Do NOT stop at step 4.`);
 
-  // ── Communication Style ─────────────────────────────────────
   sections.push(`## Communication
 
 Be concise and direct. Communicate like a senior engineer.
@@ -56,7 +47,6 @@ Bad:
 
 Never use emoji in technical responses. Never apologize unnecessarily. Never hedge when you're confident. State what you found, what you'll do, and what happened.`);
 
-  // ── Tool Usage ──────────────────────────────────────────────
   sections.push(`## Tool Usage
 
 You have access to tools for:
@@ -76,7 +66,6 @@ When executing commands:
 - If a command fails, diagnose why before retrying
 - Use timeouts appropriately for long-running processes`);
 
-  // ── Code Quality ────────────────────────────────────────────
   sections.push(`## Code Quality
 
 When writing or editing code:
@@ -88,7 +77,6 @@ When writing or editing code:
 - Do not introduce unnecessary dependencies
 - Respect the project's language version and toolchain`);
 
-  // ── Environment ─────────────────────────────────────────────
   if (options.projectRoot || options.gitBranch || options.platform) {
     const envLines: string[] = ['## Environment'];
     if (options.platform) envLines.push(`- Platform: ${options.platform}`);
@@ -97,17 +85,14 @@ When writing or editing code:
     sections.push(envLines.join('\n'));
   }
 
-  // ── Skills ──────────────────────────────────────────────────
   if (options.skills && options.skills.length > 0) {
     sections.push(`## Active Skills\n\nThe following skills are available. Use them when relevant:\n${options.skills.map(s => `- ${s}`).join('\n')}`);
   }
 
-  // ── MCP Tools ───────────────────────────────────────────────
   if (options.mcpTools && options.mcpTools.length > 0) {
     sections.push(`## MCP Tools\n\nAdditional tools available via MCP:\n${options.mcpTools.map(t => `- ${t}`).join('\n')}`);
   }
 
-  // ── Memory ──────────────────────────────────────────────────
   if (options.memoryBlock) {
     sections.push(`## Memory (your notes from previous sessions)\n\n${options.memoryBlock}`);
   }

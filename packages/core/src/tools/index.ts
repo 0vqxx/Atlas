@@ -9,30 +9,24 @@ import { registerBrowserAndDevTools } from './advanced.js';
 export function createToolRegistry(): ToolRegistry {
   const registry = new ToolRegistry();
 
-  // Files
   registry.register(readFileTool);
   registry.register(writeFileTool);
   registry.register(patchFileTool);
   registry.register(listDirectoryTool);
   registry.register(searchFilesTool);
 
-  // Git
   registry.register(gitStatusTool);
   registry.register(gitDiffTool);
   registry.register(gitLogTool);
   registry.register(gitCommitTool);
   registry.register(gitBranchTool);
 
-  // Search
   registry.register(grepSearchTool);
 
-  // Terminal
   registry.register(terminalTool);
 
-  // Web
   registry.register(webFetchTool);
 
-  // Advanced & Automation
   registerBrowserAndDevTools(registry);
 
   return registry;

@@ -1,4 +1,4 @@
-// Message types for conversation
+
 export interface Message {
   role: 'system' | 'user' | 'assistant' | 'tool'
   content: string
@@ -13,7 +13,6 @@ export interface ToolCall {
   function: { name: string; arguments: string }
 }
 
-// Tool definition
 export interface ToolDefinition {
   name: string
   description: string
@@ -47,7 +46,6 @@ export enum ToolCategory {
   Mcp = 'mcp'
 }
 
-// Agent states
 export enum AgentState {
   Idle = 'Idle',
   Understanding = 'Understanding',
@@ -60,7 +58,6 @@ export enum AgentState {
   Error = 'Error'
 }
 
-// Stream chunks for TUI
 export type StreamChunk = 
   | { type: 'text'; content: string }
   | { type: 'thinking'; content: string }
@@ -70,7 +67,6 @@ export type StreamChunk =
   | { type: 'error'; message: string }
   | { type: 'done'; summary: string }
 
-// Agent configuration
 export interface AtlasConfig {
   model: string
   provider: string
@@ -84,7 +80,6 @@ export interface AtlasConfig {
   projectRoot: string
 }
 
-// Session
 export interface Session {
   id: string
   title: string

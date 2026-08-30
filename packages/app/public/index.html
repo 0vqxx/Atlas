@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atlas // Studio</title>
   
-  <!-- Font Stack: Outfit (Clean Modern Display) + Inter (Crisp Pro UI) + JetBrains Mono (Code/Telemetry) -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -607,7 +607,7 @@
 </head>
 <body>
 
-  <!-- 1. Left Sidebar -->
+  
   <aside class="sidebar">
     <div>
       <div class="brand-top">
@@ -618,7 +618,7 @@
         <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-dim);">PRO</span>
       </div>
 
-      <!-- SESSIONS / BOTS Tab Bar -->
+      
       <div class="mode-tab-bar">
         <div class="mode-tab-btn active" id="tabBtnSessions" onclick="switchSidebarMode('sessions')">SESSIONS</div>
         <div class="mode-tab-btn" id="tabBtnBots" onclick="switchSidebarMode('bots')">BOTS</div>
@@ -667,7 +667,7 @@
         </div>
       </div>
 
-      <!-- Pinned & Sessions List -->
+      
       <div class="section-tag"><span>PINNED</span></div>
       <div style="font-size: 11px; color: var(--text-dim); padding: 2px 8px; display: flex; align-items: center; gap: 6px;">
         <i class="fa-solid fa-thumbtack" style="font-size: 10px;"></i>
@@ -693,10 +693,10 @@
     </div>
   </aside>
 
-  <!-- 2. Main Viewport -->
+  
   <main class="viewport-canvas">
     
-    <!-- VIEW 1: WORKBENCH -->
+    
     <section class="pane-view active" id="viewWorkspace">
       <div class="chat-container">
         
@@ -730,7 +730,7 @@
           </div>
         </div>
 
-        <!-- Floating Input Dock -->
+        
         <div class="dock-wrap">
           <div class="dock-capsule">
             <button class="chip-action" style="padding: 4px 8px; border-radius: 6px;" title="Capabilities" onclick="openView('capabilities')">
@@ -759,7 +759,7 @@
       </div>
     </section>
 
-    <!-- VIEW 2: CAPABILITIES (Skills Hub) -->
+    
     <section class="pane-view" id="viewCapabilities">
       <div class="capabilities-split">
         <div class="cap-list-pane">
@@ -812,7 +812,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: MESSAGING GATEWAYS -->
+    
     <section class="pane-view" id="viewMessaging">
       <div class="gateways-grid">
         <div class="gateway-box">
@@ -844,7 +844,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: ARTIFACTS -->
+    
     <section class="pane-view" id="viewArtifacts">
       <div class="artifacts-pane">
         <div style="font-size: 16px; font-weight: 700;">Workspace Artifacts</div>
@@ -861,7 +861,7 @@
       </div>
     </section>
 
-    <!-- VIEW 5: SCHEDULED JOBS -->
+    
     <section class="pane-view" id="viewScheduled">
       <div class="cron-pane">
         <div style="font-size: 16px; font-weight: 700;">24/7 Autonomous Background Watchers</div>
@@ -886,7 +886,7 @@
 
   </main>
 
-  <!-- Custom Right-Click Context Menu -->
+  
   <div class="custom-context-menu" id="customContextMenu">
     <div class="ctx-item" onclick="alert('New window')"><span><i class="fa-solid fa-arrow-up-right-from-square"></i> New window</span></div>
     <div class="ctx-item" onclick="alert('Open in terminal')"><span><i class="fa-solid fa-terminal"></i> Open in terminal</span></div>

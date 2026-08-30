@@ -37,7 +37,7 @@ describe('ToolRegistry', () => {
   it('executes read_file, write_file, and patch_file cleanly', async () => {
     const registry = createToolRegistry();
     
-    // Write
+
     const writeRes = await registry.execute('write_file', {
       path: testFilePath,
       content: 'Hello Atlas\nAutonomous Engineering Agent\nLine 3'
@@ -45,16 +45,13 @@ describe('ToolRegistry', () => {
     expect(writeRes.exitCode).toBeUndefined();
     expect(writeRes.output).toContain('Wrote 3 lines');
 
-    // Read full
     const readRes = await registry.execute('read_file', { path: testFilePath });
     expect(readRes.output).toContain('Hello Atlas');
     expect(readRes.output).toContain('Line 3');
 
-    // Read range
     const rangeRes = await registry.execute('read_file', { path: testFilePath, startLine: 2, endLine: 2 });
     expect(rangeRes.output).toContain('Autonomous Engineering Agent');
 
-    // Patch
     const patchRes = await registry.execute('patch_file', {
       path: testFilePath,
       search: 'Autonomous Engineering Agent',

@@ -20,11 +20,11 @@ export function loadConfig(options: { model?: string; provider?: string } = {}):
   const config: AtlasConfig = { ...defaultConfig };
 
   if (fs.existsSync(globalConfigPath)) {
-    // load global overrides
+
   }
   
   if (fs.existsSync(projectConfigPath)) {
-    // load project overrides
+
   }
 
   if (process.env.ATLAS_MODEL) config.model = process.env.ATLAS_MODEL;

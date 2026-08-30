@@ -1,9 +1,6 @@
 import { spawn } from 'child_process';
 import { ToolDefinition, PermissionLevel, ToolCategory, ToolResult } from '../types.js';
 
-/**
- * Execute a git command and return the result.
- */
 async function runGit(args: string[], cwd: string): Promise<ToolResult> {
   return new Promise((resolve) => {
     const child = spawn('git', args, { cwd });

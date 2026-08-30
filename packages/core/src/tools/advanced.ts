@@ -5,7 +5,7 @@ import * as http from 'http';
 import * as https from 'https';
 
 export function registerBrowserAndDevTools(registry: ToolRegistry): void {
-  // 1. HTTP API Request Tool
+
   registry.register({
     name: 'http_request',
     description: 'Perform HTTP/REST API queries (GET, POST, PUT, DELETE) with headers and JSON body payloads.',
@@ -59,7 +59,6 @@ export function registerBrowserAndDevTools(registry: ToolRegistry): void {
     }
   });
 
-  // 2. Headless Browser Automation (Puppeteer / Playwright driver)
   registry.register({
     name: 'browser_action',
     description: 'Autonomous browser automation: navigate, extract DOM, take screenshots, click elements, or fill forms.',
@@ -78,7 +77,6 @@ export function registerBrowserAndDevTools(registry: ToolRegistry): void {
       const url = String(args.url);
       const action = String(args.action || 'navigate');
 
-      // Uses headless chromium or curl fallback
       return new Promise((resolve) => {
         const proc = spawn('curl', ['-sL', '-A', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', url]);
         let out = '';
@@ -87,7 +85,7 @@ export function registerBrowserAndDevTools(registry: ToolRegistry): void {
           if (code !== 0) {
             resolve({ output: '', error: `Failed to fetch page ${url}` });
           } else {
-            // Strip HTML tags for clean model context
+
             const cleanText = out.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
                                 .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
                                 .replace(/<[^>]+>/g, ' ')
@@ -102,7 +100,6 @@ export function registerBrowserAndDevTools(registry: ToolRegistry): void {
     }
   });
 
-  // 3. Autonomous Test Runner & Diagnostics
   registry.register({
     name: 'test_runner',
     description: 'Execute workspace test suite (Vitest, Jest, Pytest, Cargo, Go) with automatic failure isolation.',
@@ -136,7 +133,6 @@ export function registerBrowserAndDevTools(registry: ToolRegistry): void {
     }
   });
 
-  // 4. Multi-Agent Delegation Tool
   registry.register({
     name: 'delegate_task',
     description: 'Spawn an isolated autonomous subagent to perform specialized work in parallel (e.g. security audit, test writing, refactoring).',
@@ -160,7 +156,6 @@ export function registerBrowserAndDevTools(registry: ToolRegistry): void {
     }
   });
 
-  // 5. Cron Job Manager Tool
   registry.register({
     name: 'schedule_cron',
     description: 'Register a background autonomous cron job with a prompt and target destination.',

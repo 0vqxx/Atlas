@@ -20,7 +20,6 @@ const registry = createToolRegistry();
 const memoryStore = new MemoryStore();
 const skillsManager = new SkillsManager();
 
-// In-Memory Storage for Bots, Jobs, Gateways, and Artifacts
 let bots = [
   { id: 'bot_architect', name: 'Atlas Architect', role: 'System & Architecture Planner', model: 'claude-sonnet-4-20250514', avatar: 'fa-diagram-project', color: '#D4AF37', skills: ['react-frontend', 'architecture-diagram'], memory: 'Strict adherence to Clean Architecture and DDD.' },
   { id: 'bot_auditor', name: 'Security Auditor', role: 'Zero-Trust Vulnerability Scanner', model: 'claude-opus-4-20250514', avatar: 'fa-shield-halved', color: '#10B981', skills: ['security-audit'], memory: 'Flags all secrets, hardcoded JWTs, and outdated dependencies.' },
@@ -41,7 +40,6 @@ let gatewayConfigs = {
   stdio: { enabled: true }
 };
 
-// Create Web Server
 const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -55,7 +53,6 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://${req.headers.host}`);
 
-  // API: Get Status & State
   if (url.pathname === '/api/state') {
     const skills = await skillsManager.list();
     const mcp = await loadMcpConfig();
@@ -73,7 +70,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: Add/Update Bot
   if (url.pathname === '/api/bots' && req.method === 'POST') {
     let body = '';
     req.on('data', chunk => { body += chunk; });
@@ -91,7 +87,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: Add Scheduled Job
   if (url.pathname === '/api/jobs' && req.method === 'POST') {
     let body = '';
     req.on('data', chunk => { body += chunk; });
@@ -111,7 +106,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: Chat Stream
   if (url.pathname === '/api/chat' && req.method === 'POST') {
     let body = '';
     req.on('data', chunk => { body += chunk; });
@@ -199,7 +193,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Serve static UI app
   let filePath = path.join(__dirname, 'public', url.pathname === '/' ? 'index.html' : url.pathname);
   if (!fs.existsSync(filePath)) {
     filePath = path.join(__dirname, 'public', 'index.html');

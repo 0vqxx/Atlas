@@ -65,7 +65,7 @@ describe('AtlasAgent Autonomous Loop', () => {
 
   it('executes tools iteratively and completes when model is satisfied', async () => {
     const provider = new MockModelProvider([
-      // First turn: model calls tool
+
       [
         {
           type: 'tool_call',
@@ -77,7 +77,7 @@ describe('AtlasAgent Autonomous Loop', () => {
         },
         { type: 'done' }
       ],
-      // Second turn: model observes output and completes
+
       [
         { type: 'text', content: 'Verification complete.' },
         { type: 'done' }
